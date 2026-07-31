@@ -27,7 +27,7 @@ max-width:1000px;
 margin:auto;
 border-radius:20px;
 padding:25px;
-box-shadow:0 10px 30px rgba(0,0,0,0.25);
+box-shadow:0 10px 30px rgba(0,0,0,.25);
 }
 
 .encabezado{
@@ -93,7 +93,7 @@ font-weight:bold;
 background:#2563eb;
 color:white;
 cursor:pointer;
-transition:0.3s;
+transition:.3s;
 }
 
 button:hover{
@@ -112,14 +112,25 @@ word-break:break-word;
 #resultado a{
 color:#1d4ed8;
 font-weight:bold;
-text-decoration:none;
 }
 
-#resultado a:hover{
-text-decoration:underline;
+.copiar{
+background:#16a34a !important;
+margin-top:10px;
 }
 
-/* CELULARES */
+.copiar:hover{
+background:#15803d !important;
+}
+
+#linkGenerado{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:2px solid #ccc;
+border-radius:10px;
+font-size:15px;
+}
 
 @media(max-width:768px){
 
@@ -205,10 +216,26 @@ window.location.pathname +
 docRef.id;
 
 document.getElementById("resultado").innerHTML =
-"<h3>✅ Enlace generado:</h3><br>" +
-"<a href='" + link + "' target='_blank'>" +
+
+"<h3>✅ Enlace generado correctamente</h3>" +
+
+"<input id='linkGenerado' value='" +
 link +
-"</a>";
+"' readonly>" +
+
+"<button class='copiar' onclick='copiarLink()'>📋 COPIAR ENLACE</button>";
+
+};
+
+window.copiarLink = function(){
+
+const text =
+document.getElementById("linkGenerado").value;
+
+navigator.clipboard.writeText(text);
+
+alert("✅ Enlace copiado correctamente");
+
 };
 
 const params = new URLSearchParams(window.location.search);
@@ -221,9 +248,11 @@ doc(db,"paginas",id)
 );
 
 if(documento.exists()){
+
 document.open();
 document.write(documento.data().html);
 document.close();
+
 }
 
 }
