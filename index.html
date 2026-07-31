@@ -1,32 +1,160 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Compartir HTML</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>C.E.B.G. El Jiral - Generador de Páginas Web</title>
 
 <style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
 body{
-font-family:Arial,sans-serif;
+font-family:'Segoe UI',Arial,sans-serif;
+background:linear-gradient(135deg,#2563eb,#7c3aed);
+min-height:100vh;
+padding:15px;
+}
+
+.contenedor{
+background:white;
 max-width:1000px;
 margin:auto;
-padding:20px;
+border-radius:20px;
+padding:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.encabezado{
+text-align:center;
+margin-bottom:25px;
+}
+
+.logo{
+font-size:70px;
+margin-bottom:10px;
+}
+
+.titulo1{
+color:#1e40af;
+font-size:32px;
+font-weight:bold;
+}
+
+.titulo2{
+color:#7c3aed;
+font-size:24px;
+font-weight:bold;
+margin-top:5px;
+}
+
+.profesor{
+color:#444;
+font-size:20px;
+margin-top:10px;
+font-weight:bold;
+}
+
+.descripcion{
+text-align:center;
+font-size:18px;
+color:#555;
+margin:20px 0;
 }
 
 textarea{
 width:100%;
-height:300px;
+height:320px;
+padding:15px;
+border:3px solid #cbd5e1;
+border-radius:15px;
+font-size:17px;
+outline:none;
+resize:vertical;
+}
+
+textarea:focus{
+border-color:#2563eb;
 }
 
 button{
-padding:10px 20px;
-margin-top:10px;
+width:100%;
+padding:18px;
+margin-top:20px;
+border:none;
+border-radius:15px;
+font-size:22px;
+font-weight:bold;
+background:#2563eb;
+color:white;
 cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#1d4ed8;
 }
 
 #resultado{
-margin-top:20px;
-font-weight:bold;
+margin-top:25px;
+padding:15px;
+background:#eff6ff;
+border-radius:15px;
+font-size:18px;
+word-break:break-word;
 }
+
+#resultado a{
+color:#1d4ed8;
+font-weight:bold;
+text-decoration:none;
+}
+
+#resultado a:hover{
+text-decoration:underline;
+}
+
+/* CELULARES */
+
+@media(max-width:768px){
+
+.logo{
+font-size:55px;
+}
+
+.titulo1{
+font-size:24px;
+}
+
+.titulo2{
+font-size:18px;
+}
+
+.profesor{
+font-size:17px;
+}
+
+.descripcion{
+font-size:16px;
+}
+
+textarea{
+height:250px;
+font-size:16px;
+}
+
+button{
+font-size:20px;
+padding:16px;
+}
+
+}
+
 </style>
 
 <script type="module">
@@ -58,7 +186,7 @@ window.guardarHTML = async function(){
 const html = document.getElementById("codigo").value;
 
 if(!html){
-alert("Pegue primero algún código HTML");
+alert("Por favor pegue primero un código HTML.");
 return;
 }
 
@@ -77,11 +205,10 @@ window.location.pathname +
 docRef.id;
 
 document.getElementById("resultado").innerHTML =
-'<p>Enlace generado:</p><a href="' +
+"<h3>✅ Enlace generado:</h3><br>" +
+"<a href='" + link + "' target='_blank'>" +
 link +
-'" target="_blank">' +
-link +
-'</a>';
+"</a>";
 };
 
 const params = new URLSearchParams(window.location.search);
@@ -102,23 +229,46 @@ document.close();
 }
 
 </script>
+
 </head>
 
 <body>
 
-<h1>Compartir HTML</h1>
+<div class="contenedor">
 
-<p>Pegue aquí el código HTML y genere un enlace para compartirlo.</p>
+<div class="encabezado">
 
-<textarea id="codigo"></textarea>
+<div class="logo">🌐</div>
 
-<br><br>
+<div class="titulo1">
+C.E.B.G. EL JIRAL
+</div>
+
+<div class="titulo2">
+GENERADOR DE PÁGINAS WEB
+</div>
+
+<div class="profesor">
+PROFESOR SAMUEL ORTEGA
+</div>
+
+</div>
+
+<p class="descripcion">
+Pegue su código HTML y genere un enlace para compartirlo con sus compañeros.
+</p>
+
+<textarea
+id="codigo"
+placeholder="Pegue aquí su código HTML..."></textarea>
 
 <button onclick="guardarHTML()">
-Generar enlace
+🚀 GENERAR ENLACE
 </button>
 
 <div id="resultado"></div>
+
+</div>
 
 </body>
 </html>
