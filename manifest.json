@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "HTML ONLINE",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "profesorsamuel.github",
+  "start_url": "/",
+  "theme_color": "#2563eb",
+  "description": "Crea, guarda y comparte páginas web HTML mediante enlaces desde cualquier dispositivo.",
+  "id": "html-online"
+}
