@@ -3,19 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <title>Compartir HTML</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+textarea{
+width:100%;
+height:300px;
+}
+
+button{
+padding:10px 20px;
+margin-top:10px;
+cursor:pointer;
+}
+
+#resultado{
+margin-top:20px;
+font-weight:bold;
+}
+</style>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+doc,
+getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyBPq5olGQAPKYuM3MzTnPrhEsZmJuUY4hRDM",
+authDomain: "quizwhiz-kids-mndox.firebaseapp.com",
+projectId: "quizwhiz-kids-mndox",
+storageBucket: "quizwhiz-kids-mndox.firebasestorage.app",
+messagingSenderId: "872830264953",
+appId: "1:872830264953:web:dc18d8f51c9e5c61e496a8"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.guardarHTML = async function(){
+
+const html = document.getElementById("codigo").value;
+
+if(!html){
+alert("Pegue primero algún código HTML");
+return;
+}
+
+const docRef = await addDoc(
+collection(db,"paginas"),
+{
+html: html,
+fecha: new Date().toISOString()
+}
+);
+
+const link =
+window.location.origin +
+window.location.pathname +
+"?id=" +
+docRef.id;
+
+document.getElementById("resultado").innerHTML =
+'<p>Enlace generado:</p><a href="' +
+link +
+'" target="_blank">' +
+link +
+'</a>';
+};
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+if(id){
+
+const documento = await getDoc(
+doc(db,"paginas",id)
+);
+
+if(documento.exists()){
+document.open();
+document.write(documento.data().html);
+document.close();
+}
+
+}
+
+</script>
 </head>
 
 <body>
 
 <h1>Compartir HTML</h1>
 
-<textarea id="codigo" rows="15" cols="80"></textarea>
+<p>Pegue aquí el código HTML y genere un enlace para compartirlo.</p>
+
+<textarea id="codigo"></textarea>
 
 <br><br>
 
-<button onclick="alert('Funciona correctamente')">
+<button onclick="guardarHTML()">
 Generar enlace
 </button>
+
+<div id="resultado"></div>
 
 </body>
 </html>
